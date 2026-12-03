@@ -53,12 +53,48 @@ jobs:
     - name: Make kernel
       run: |
         echo "Building kernel"
-        PATH="${{ github.workspace }}/toolchain/bin:${{ github.workspace }}/toolchain/bin:${PATH}" make -j$(nproc) O=out ARCH=arm64 ANDROID_MAJOR_VERSION=r LLVM_DIS=llvm-dis AR=llvm-ar NM=llvm-nm LD=ld.lld OBJDUMP=llvm-objdump STRIP=llvm-strip CC=clang LD_LIBRARY_PATH="${{ github.workspace }}/toolchain/lib:$LD_LIBRARY_PATH" CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- Image
+        PATH="${{ github.workspace }}/toolchain/bin:${{ github.workspace }}/toolchain/bin:${PATH}" \
+        LD_LIBRARY_PATH="${{ github.workspace }}/toolchain/lib:$LD_LIBRARY_PATH" \
+        make -j$(nproc) \
+          O=out \
+          ARCH=arm64 \
+          ANDROID_MAJOR_VERSION=r \
+          CC=clang \
+          LD=ld.lld \
+          AR=llvm-ar \
+          NM=llvm-nm \
+          OBJCOPY=llvm-objcopy \
+          OBJDUMP=llvm-objdump \
+          READELF=llvm-readelf \
+          STRIP=llvm-strip \
+          LLVM_DIS=llvm-dis \
+          CLANG_TRIPLE=aarch64-linux-gnu- \
+          CROSS_COMPILE=aarch64-linux-gnu- \
+          CROSS_COMPILE_ARM32=arm-linux-gnueabi- \
+          Image
 
     - name: Build DTB
       run: |
         echo "Building DTB"
-        PATH="${{ github.workspace }}/toolchain/bin:${{ github.workspace }}/toolchain/bin:${PATH}" make -j$(nproc) O=out ARCH=arm64 ANDROID_MAJOR_VERSION=r LLVM_DIS=llvm-dis AR=llvm-ar NM=llvm-nm LD=ld.lld OBJDUMP=llvm-objdump STRIP=llvm-strip CC=clang LD_LIBRARY_PATH="${{ github.workspace }}/toolchain/lib:$LD_LIBRARY_PATH" CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- dtb.img
+        PATH="${{ github.workspace }}/toolchain/bin:${{ github.workspace }}/toolchain/bin:${PATH}" \
+        LD_LIBRARY_PATH="${{ github.workspace }}/toolchain/lib:$LD_LIBRARY_PATH" \
+        make -j$(nproc) \
+          O=out \
+          ARCH=arm64 \
+          ANDROID_MAJOR_VERSION=r \
+          CC=clang \
+          LD=ld.lld \
+          AR=llvm-ar \
+          NM=llvm-nm \
+          OBJCOPY=llvm-objcopy \
+          OBJDUMP=llvm-objdump \
+          READELF=llvm-readelf \
+          STRIP=llvm-strip \
+          LLVM_DIS=llvm-dis \
+          CLANG_TRIPLE=aarch64-linux-gnu- \
+          CROSS_COMPILE=aarch64-linux-gnu- \
+          CROSS_COMPILE_ARM32=arm-linux-gnueabi- \
+          dtb.img
         cp out/arch/arm64/boot/dtb.img AnyKernel3/dtb.img
 
     - name: Zip kernel
