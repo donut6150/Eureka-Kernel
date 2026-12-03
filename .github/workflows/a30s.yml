@@ -20,7 +20,8 @@ jobs:
         sudo DEBIAN_FRONTEND=noninteractive apt install -y \
           build-essential bc zip curl git \
           libncurses5-dev flex bison \
-          python-is-python3 ca-certificates unzip ccache libxml2
+          python-is-python3 ca-certificates unzip ccache
+        find /usr/lib/x86_64-linux-gnu -maxdepth 1 -name 'libxml2.so.*' | head -n 1
 
     - name: Checkout repo
       uses: actions/checkout@v6.0.2
