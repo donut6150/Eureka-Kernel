@@ -37,6 +37,11 @@ unsigned int get_random_int(void);
 unsigned long get_random_long(void);
 unsigned long randomize_page(unsigned long start, unsigned long range);
 
+static inline u32 get_random_u32(void)
+{
+	return (u32)get_random_int();
+}
+
 /*
  * This is designed to be standalone for just prandom
  * users, but for now we include it from <linux/random.h>
