@@ -41,9 +41,9 @@ jobs:
 
     - name: Download and setup toolchain
       run: |
-        wget "$(curl -s https://raw.githubusercontent.com/XSans0/WeebX-Clang/main/main/link.txt)" -O "clang.tar.gz"
+        wget "https://github.com/Neutron-Toolchains/clang-build-catalogue/releases/download/09092023/neutron-clang-09092023.tar.zst" -O "clang.tar.zst"
         trap 'rm -rf clang.tar.gz' EXIT
-        mkdir -p toolchain/ && tar -xvf clang.tar.gz -C toolchain/
+        mkdir -p toolchain/ && tar -xvzf clang.tar.zstd -C toolchain/
 
     - name: Make defconfig
       run: |
