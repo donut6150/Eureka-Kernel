@@ -43,7 +43,7 @@ jobs:
       run: |
         wget "https://github.com/Neutron-Toolchains/clang-build-catalogue/releases/download/09092023/neutron-clang-09092023.tar.zst" -O "clang.tar.zst"
         trap 'rm -rf clang.tar.gz' EXIT
-        mkdir -p toolchain/ && tar -xvzf clang.tar.zstd -C toolchain/
+        mkdir -p toolchain/ && tar -I zstd -xvf clang.tar.zstd -C toolchain/
 
     - name: Make defconfig
       run: |
