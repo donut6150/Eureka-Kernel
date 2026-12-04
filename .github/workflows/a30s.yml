@@ -129,8 +129,9 @@ jobs:
         cd ..
 
     - name: Tag
+      env:
+        TAG_NAME: "${{ env.kernel_version }}"
       run: |
-        TAG_NAME="${{ github.kernel_version }}"
         TAG_NAME="${TAG_NAME// /_}"
         if git tag | grep -q "^${TAG_NAME}$"; then
           echo "Tag '${TAG_NAME}' already exists locally."
