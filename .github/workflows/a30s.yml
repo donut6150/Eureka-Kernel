@@ -129,10 +129,9 @@ jobs:
         cd ..
 
     - name: Tag
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        TAG_NAME: "v${{ env.kernel_version }}"
       run: |
+        TAG_NAME="${{ github.kernel_version }}"
+        TAG_NAME="${TAG_NAME// /_}"
         if git tag | grep -q "^${TAG_NAME}$"; then
           echo "Tag '${TAG_NAME}' already exists locally."
         else
@@ -140,7 +139,7 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git tag -a "$TAG_NAME" -m "GitHub Actions automated release: $TAG_NAME"
-          git remote set-url origin https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}
+          git remote set-url origin https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
           git push origin "$TAG_NAME"
         fi
         git checkout --force "$TAG_NAME"
@@ -148,7 +147,7 @@ jobs:
     - name: Upload
       uses: softprops/action-gh-release@v2.6.1
       with:
-        tag_name: "v${{ env.kernel_version }}"
+        tag_name: "${{ env.kernel_version }}"
         files: "${{ env.ZIP_NAME }}.zip"
         body: "Built from commit ${{ github.sha }}"
       env:
